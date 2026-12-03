@@ -1,0 +1,20 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+dist/
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+Thumbs.db
+Desktop.ini
+
+# Local private test utility (never published)
+HoneyShield.SimProbe/
+YemTesti*

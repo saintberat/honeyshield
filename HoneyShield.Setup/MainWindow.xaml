@@ -1,0 +1,47 @@
+<Window x:Class="HoneyShield.Setup.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HoneyShield Kurulum"
+        Width="480"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#11131B"
+        Foreground="#E1E2ED"
+        FontFamily="Inter, Segoe UI">
+    <Border Margin="16" Padding="20" Background="#191B23" BorderBrush="#2B2E3B" BorderThickness="1" CornerRadius="6">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <Border Width="42" Height="42" CornerRadius="6" Background="#292118" BorderBrush="#6B4C19" BorderThickness="1" Margin="0,0,12,0">
+                    <Image Source="pack://application:,,,/Assets/honeyshield.png" Width="32" Height="32" RenderOptions.BitmapScalingMode="HighQuality" />
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="HoneyShield Kurulumu" FontSize="17" FontWeight="Bold" />
+                    <TextBlock Text="Gerçek zamanlı Honeypot koruması" FontSize="12" Foreground="#C3C6D7" Margin="0,2,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Text="Kurulum Klasörü" FontSize="12" Foreground="#C3C6D7" Margin="0,0,0,6" />
+            <TextBox x:Name="InstallPathBox"
+                     Background="#0C0E16"
+                     Foreground="#E1E2ED"
+                     BorderBrush="#434655"
+                     BorderThickness="1"
+                     Padding="10,8"
+                     FontFamily="Consolas"
+                     FontSize="12"
+                     Margin="0,0,0,14" />
+
+            <CheckBox x:Name="DesktopShortcutCheck" Content="Masaüstü kısayolu oluştur" IsChecked="True" Foreground="#E1E2ED" FontSize="12.5" Margin="0,0,0,8" />
+            <CheckBox x:Name="LaunchAfterCheck" Content="Kurulumdan sonra HoneyShield'ı başlat" IsChecked="True" Foreground="#E1E2ED" FontSize="12.5" Margin="0,0,0,16" />
+
+            <ProgressBar x:Name="InstallProgress" Height="6" Minimum="0" Maximum="100" Value="0" Background="#0C0E16" Foreground="#2563EB" BorderThickness="0" Visibility="Collapsed" Margin="0,0,0,8" />
+            <TextBlock x:Name="StatusText" Text="" FontSize="12" Foreground="#C3C6D7" Margin="0,0,0,14" TextWrapping="Wrap" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CancelButton" Content="İptal" Width="90" Padding="12,8" Margin="0,0,8,0" Background="#282A32" Foreground="#E1E2ED" BorderBrush="#434655" BorderThickness="1" Cursor="Hand" Click="OnCancelClick" />
+                <Button x:Name="InstallButton" Content="Kur" Width="120" Padding="12,8" Background="#2563EB" Foreground="#EEEFFF" BorderThickness="0" FontWeight="SemiBold" Cursor="Hand" Click="OnInstallClick" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

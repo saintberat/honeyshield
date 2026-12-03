@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="HoneyShield.App/HoneyShield.App.csproj" />
+  <Project Path="HoneyShield.Core/HoneyShield.Core.csproj" />
+  <Project Path="HoneyShield.Setup/HoneyShield.Setup.csproj" />
+  <Project Path="HoneyShield.Tests/HoneyShield.Tests.csproj" />
+</Solution>

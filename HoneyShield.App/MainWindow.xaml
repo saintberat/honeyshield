@@ -1,0 +1,1389 @@
+<Window x:Class="HoneyShield.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HoneyShield"
+        Icon="pack://application:,,,/Assets/honeyshield.ico"
+        Width="1240"
+        Height="800"
+        MinWidth="980"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource DarkSurface}"
+        Foreground="{StaticResource DarkOnSurface}"
+        FontFamily="{StaticResource UiFont}">
+    <Window.Resources>
+
+        <Style TargetType="RadioButton" x:Key="NavTabPill">
+            <Setter Property="Foreground" Value="{StaticResource DarkOnSurfaceVariant}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="Transparent"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource DarkSurfaceHighest}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource DarkOutlineStrong}" />
+                                <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True" />
+                                    <Condition Property="IsChecked" Value="False" />
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource DarkSurfaceContainer}" />
+                                <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="RadioButton" x:Key="PolicyRadioCard">
+            <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Card"
+                                Background="{StaticResource DarkSurfaceContainer}"
+                                BorderBrush="{StaticResource DarkOutlineVariant}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="DotOuter"
+                                        Width="16"
+                                        Height="16"
+                                        CornerRadius="8"
+                                        Margin="0,2,10,0"
+                                        VerticalAlignment="Top"
+                                        BorderBrush="{StaticResource DarkOutline}"
+                                        BorderThickness="1.5"
+                                        Background="Transparent">
+                                    <Ellipse x:Name="DotInner" Width="6" Height="6" Fill="{StaticResource DarkSurface}" Visibility="Collapsed" />
+                                </Border>
+                                <ContentPresenter Grid.Column="1" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource DarkPrimary}" />
+                                <Setter TargetName="DotOuter" Property="BorderBrush" Value="{StaticResource DarkPrimary}" />
+                                <Setter TargetName="DotOuter" Property="BorderThickness" Value="4.5" />
+                                <Setter TargetName="DotOuter" Property="Background" Value="{StaticResource DarkSurface}" />
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True" />
+                                    <Condition Property="IsChecked" Value="False" />
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource DarkOutlineStrong}" />
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="CheckBox" x:Key="TemplateCardCheckBox">
+            <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="Card"
+                                Background="{StaticResource DarkSurfaceLowest}"
+                                BorderBrush="{StaticResource DarkOutlineVariant}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="Box"
+                                        Width="16"
+                                        Height="16"
+                                        CornerRadius="4"
+                                        Margin="0,2,10,0"
+                                        VerticalAlignment="Top"
+                                        Background="{StaticResource DarkSurfaceContainer}"
+                                        BorderBrush="{StaticResource DarkOutlineStrong}"
+                                        BorderThickness="1">
+                                    <Path x:Name="CheckMark"
+                                          Data="M3,8 L6.5,11.5 L13,4.5"
+                                          Stroke="{StaticResource DarkOnPrimaryContainer}"
+                                          StrokeThickness="2"
+                                          Visibility="Collapsed" />
+                                </Border>
+                                <ContentPresenter Grid.Column="1" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="{StaticResource DarkPrimaryContainer}" />
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource DarkPrimaryContainer}" />
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource DarkOutlineStrong}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{StaticResource DarkSurfaceLowest}" />
+            <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource DarkOutlineVariant}" />
+            <Setter Property="RowBackground" Value="{StaticResource DarkSurfaceLowest}" />
+            <Setter Property="AlternatingRowBackground" Value="{StaticResource DarkSurfaceLowest}" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="SelectionMode" Value="Single" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="RowHeaderWidth" Value="0" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource DarkSurfaceContainer}" />
+            <Setter Property="Foreground" Value="{StaticResource DarkOnSurfaceVariant}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="BorderBrush" Value="{StaticResource DarkOutlineVariant}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+        </Style>
+        <Style TargetType="DataGridRow">
+            <Setter Property="MinHeight" Value="46" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource DarkSurfaceLow}" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource DarkSurfaceContainer}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{StaticResource DarkSurfaceLow}"
+                BorderBrush="{StaticResource DarkOutlineVariant}"
+                BorderThickness="0,0,0,1"
+                Padding="20,10">
+            <DockPanel LastChildFill="True">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button Style="{StaticResource HsDangerButton}"
+                            Padding="12,7"
+                            ToolTip="Korumayı ve uygulamayı tamamen sonlandırır"
+                            Click="OnExitAppClick">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconPower}" Fill="{StaticResource OnErrorContainer}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                            <TextBlock Text="Uygulamayı Kapat" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <Border Background="{StaticResource DarkSurface}"
+                        BorderBrush="{StaticResource DarkOutlineVariant}"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        Padding="3"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="NavOverview" Style="{StaticResource NavTabPill}" GroupName="MainNav" IsChecked="True" Margin="0,0,3,0" Checked="OnNavTabChanged">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconMonitoring}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="Genel Bakış" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavHoneypots" Style="{StaticResource NavTabPill}" GroupName="MainNav" Margin="0,0,3,0" Checked="OnNavTabChanged">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconDoc}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="Yemler" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavQuarantine" Style="{StaticResource NavTabPill}" GroupName="MainNav" Margin="0,0,3,0" Checked="OnNavTabChanged">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconLock}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="Karantina" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="NavSettings" Style="{StaticResource NavTabPill}" GroupName="MainNav" Checked="OnNavTabChanged">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconVerifiedUser}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="Ayarlar" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="20,16,20,20">
+
+            <Grid x:Name="ViewOverview" Visibility="Visible">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <UniformGrid Grid.Row="0" Columns="4" Margin="0,0,0,18">
+
+                    <Border Style="{StaticResource HsCard}" Padding="16" Margin="0,0,12,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                                <Border DockPanel.Dock="Right" Width="32" Height="32" CornerRadius="8" Background="{StaticResource InfoContainer}" BorderBrush="{StaticResource InfoBorder}" BorderThickness="1">
+                                    <Path Data="{StaticResource IconDoc}" Fill="{StaticResource InfoAccent}" Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="Aktif Yem Dosyaları" FontSize="12" FontWeight="Medium" Foreground="{StaticResource DarkOnSurfaceVariant}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <DockPanel Grid.Row="1" LastChildFill="False">
+                                <TextBlock x:Name="MetricHoneypotCount" Text="0" FontSize="28" FontWeight="Bold" Foreground="{StaticResource DarkOnSurface}" VerticalAlignment="Bottom" />
+                                <TextBlock x:Name="MetricHoneypotSub" DockPanel.Dock="Right" Text="0 klasörde" FontSize="12" Foreground="{StaticResource InfoAccent}" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource HsCard}" Padding="16" Margin="0,0,12,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                                <Border x:Name="MetricQuarantineIconBox" DockPanel.Dock="Right" Width="32" Height="32" CornerRadius="8" Background="{StaticResource SuccessContainer}" BorderBrush="{StaticResource SuccessBorder}" BorderThickness="1">
+                                    <Path x:Name="MetricQuarantineIcon" Data="{StaticResource IconLock}" Fill="{StaticResource SuccessAccent}" Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="Karantina Kasası" FontSize="12" FontWeight="Medium" Foreground="{StaticResource DarkOnSurfaceVariant}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <DockPanel Grid.Row="1" LastChildFill="False">
+                                <TextBlock x:Name="MetricQuarantineCount" Text="0" FontSize="28" FontWeight="Bold" Foreground="{StaticResource DarkOnSurface}" VerticalAlignment="Bottom" />
+                                <TextBlock x:Name="MetricQuarantineSub" DockPanel.Dock="Right" Text="Kasa temiz" FontSize="12" Foreground="{StaticResource SuccessAccent}" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource HsCard}" Padding="16" Margin="0,0,12,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                                <Border DockPanel.Dock="Right" Width="32" Height="32" CornerRadius="8" Background="{StaticResource DarkSurfaceHigh}" BorderBrush="{StaticResource DarkOutlineStrong}" BorderThickness="1">
+                                    <Path Data="{StaticResource IconVerifiedUser}" Fill="{StaticResource DarkPrimary}" Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="Güvenilir Kurallar" FontSize="12" FontWeight="Medium" Foreground="{StaticResource DarkOnSurfaceVariant}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <DockPanel Grid.Row="1" LastChildFill="False">
+                                <TextBlock x:Name="MetricAllowlistCount" Text="0" FontSize="28" FontWeight="Bold" Foreground="{StaticResource DarkOnSurface}" VerticalAlignment="Bottom" />
+                                <TextBlock x:Name="MetricAllowlistSub" DockPanel.Dock="Right" Text="Özel kural yok" FontSize="12" Foreground="{StaticResource DarkOutline}" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="MetricAlertCard" Style="{StaticResource HsCard}" Padding="16">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                                <Border DockPanel.Dock="Right" Width="32" Height="32" CornerRadius="8" Background="{StaticResource ErrorContainer}" BorderBrush="{StaticResource ErrorBorder}" BorderThickness="1">
+                                    <Path Data="{StaticResource IconBell}" Fill="{StaticResource ErrorAccent}" Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="Oturum Alarmları" FontSize="12" FontWeight="Medium" Foreground="{StaticResource DarkOnSurfaceVariant}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <DockPanel Grid.Row="1" LastChildFill="False">
+                                <TextBlock x:Name="MetricAlertCount" Text="0" FontSize="28" FontWeight="Bold" Foreground="{StaticResource ErrorAccent}" VerticalAlignment="Bottom" />
+                                <TextBlock x:Name="MetricAlertSub" DockPanel.Dock="Right" Text="Alarm yok" FontSize="12" Foreground="{StaticResource DarkOutline}" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+                </UniformGrid>
+
+                <Border Grid.Row="1" Style="{StaticResource HsCard}" ClipToBounds="True">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="0,0,0,1" Padding="16,14">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ComboBox x:Name="LogLevelFilterComboBox"
+                                              Style="{StaticResource HsComboBox}"
+                                              Width="115"
+                                              Margin="0,0,10,0"
+                                              SelectionChanged="OnLogLevelFilterChanged">
+                                        <ComboBoxItem Content="Tümü" IsSelected="True" />
+                                        <ComboBoxItem Content="ALERT" />
+                                        <ComboBoxItem Content="ACTION" />
+                                        <ComboBoxItem Content="WARN" />
+                                        <ComboBoxItem Content="INFO" />
+                                    </ComboBox>
+
+                                    <Border Background="{StaticResource DarkSurfaceLowest}" BorderBrush="{StaticResource DarkOutlineStrong}" BorderThickness="1" CornerRadius="8" Padding="10,5" Margin="0,0,10,0" Width="250">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Path Data="{StaticResource IconSearch}" Fill="{StaticResource DarkOutline}" Width="13" Height="13" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                            <TextBox x:Name="LogSearchBox"
+                                                     Grid.Column="1"
+                                                     Background="Transparent"
+                                                     BorderThickness="0"
+                                                     Foreground="{StaticResource DarkOnSurface}"
+                                                     CaretBrush="{StaticResource DarkPrimary}"
+                                                     FontSize="12.5"
+                                                     VerticalAlignment="Center"
+                                                     TextChanged="OnLogSearchTextChanged" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="Saat, seviye veya yol ara..."
+                                                       Foreground="{StaticResource DarkOutline}"
+                                                       FontSize="12.5"
+                                                       IsHitTestVisible="False"
+                                                       VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Text, ElementName=LogSearchBox}" Value="">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
+                                    </Border>
+
+                                    <Button Style="{StaticResource HsTertiaryButton}" Padding="10,6" Click="OnClearLogClick">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Data="{StaticResource IconClear}" Fill="{StaticResource DarkOnSurfaceVariant}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="Günlüğü Temizle" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="{StaticResource IconTerminal}" Fill="{StaticResource DarkPrimary}" Width="17" Height="17" Stretch="Uniform" Margin="0,0,9,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Canlı Güvenlik Günlüğü" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    <Border Background="{StaticResource DarkSurfaceHigh}" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="1" CornerRadius="4" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="LogCountBadgeText" Text="0 olay" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource DarkOnSurfaceVariant}" />
+                                    </Border>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <DataGrid x:Name="ActivityLogGrid" Grid.Row="1">
+                            <DataGrid.RowStyle>
+                                <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                                    <Setter Property="Background" Value="{Binding Level, Converter={StaticResource LogRowBg}}" />
+                                </Style>
+                            </DataGrid.RowStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="SAAT" Binding="{Binding TimestampLocal, StringFormat=dd.MM HH:mm:ss}" Width="125">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+                                            <Setter Property="FontSize" Value="12" />
+                                            <Setter Property="Foreground" Value="{StaticResource DarkOnSurfaceVariant}" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTemplateColumn Header="SEVİYE" Width="100">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding Level, Converter={StaticResource LogBadgeBg}}"
+                                                    BorderBrush="{Binding Level, Converter={StaticResource LogBadgeBorder}}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="4"
+                                                    Padding="8,2"
+                                                    HorizontalAlignment="Left">
+                                                <TextBlock Text="{Binding Level}"
+                                                           Foreground="{Binding Level, Converter={StaticResource LogBadgeFg}}"
+                                                           FontSize="11"
+                                                           FontWeight="SemiBold" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTextColumn Header="KATEGORİ" Binding="{Binding Category}" Width="140">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontWeight" Value="Medium" />
+                                            <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Header="DETAY" Binding="{Binding Message}" Width="*">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextWrapping" Value="Wrap" />
+                                            <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Grid x:Name="ViewHoneypots" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="390" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Hidden">
+                    <StackPanel>
+
+                        <Border Style="{StaticResource HsCard}" Padding="16" Margin="0,0,0,16">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,12">
+                                    <TextBlock x:Name="DirectoryCountText" DockPanel.Dock="Right" Text="0 dizin" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{StaticResource DarkOutline}" VerticalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="{StaticResource IconFolder}" Fill="{StaticResource HoneyAccent}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Korunan Klasörler" FontSize="15" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <ListBox x:Name="DirectoriesListBox"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         MaxHeight="170"
+                                         Margin="0,0,0,12"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="Padding" Value="0" />
+                                            <Setter Property="Margin" Value="0,0,0,5" />
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ListBoxItem">
+                                                        <Border x:Name="Bd"
+                                                                Background="{StaticResource DarkSurfaceLowest}"
+                                                                BorderBrush="{StaticResource DarkOutlineVariant}"
+                                                                BorderThickness="1"
+                                                                CornerRadius="8"
+                                                                Padding="10,8"
+                                                                Cursor="Hand">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <Path x:Name="Ico" Data="{StaticResource IconFolder}" Fill="{StaticResource DarkOutline}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                                                <TextBlock x:Name="Txt" Text="{Binding}" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{StaticResource DarkOnSurfaceVariant}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                                            </StackPanel>
+                                                        </Border>
+                                                        <ControlTemplate.Triggers>
+                                                            <Trigger Property="IsSelected" Value="True">
+                                                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource DarkSurfaceContainer}" />
+                                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource DarkPrimary}" />
+                                                                <Setter TargetName="Ico" Property="Fill" Value="{StaticResource DarkPrimary}" />
+                                                                <Setter TargetName="Txt" Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+                                                            </Trigger>
+                                                            <MultiTrigger>
+                                                                <MultiTrigger.Conditions>
+                                                                    <Condition Property="IsMouseOver" Value="True" />
+                                                                    <Condition Property="IsSelected" Value="False" />
+                                                                </MultiTrigger.Conditions>
+                                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource DarkOutlineStrong}" />
+                                                            </MultiTrigger>
+                                                        </ControlTemplate.Triggers>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+                                </ListBox>
+
+                                <UniformGrid Columns="2">
+                                    <Button Style="{StaticResource HsButton}" Margin="0,0,6,0" Padding="10,8" Click="OnAddDirectoryClick">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Data="{StaticResource IconFolderAdd}" Fill="{StaticResource DarkOnSurface}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="+ Klasör Ekle" FontSize="12" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource HsButton}" Margin="6,0,0,0" Padding="10,8" Click="OnRemoveDirectoryClick">
+                                        <TextBlock Text="Seçiliyi Çıkar" FontSize="12" Foreground="{StaticResource DarkOnSurfaceVariant}" />
+                                    </Button>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource HsCard}" Padding="16" Margin="0,0,0,16">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,12">
+                                    <TextBlock x:Name="TemplateCountText" DockPanel.Dock="Right" Text="0/5 aktif" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="{StaticResource DarkOutline}" VerticalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="{StaticResource IconDoc}" Fill="{StaticResource InfoAccent}" Width="15" Height="15" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Yem Dosya Şablonları" FontSize="15" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <StackPanel x:Name="TemplatesPanel" />
+
+                                <Border BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="0,1,0,0" Padding="0,12,0,12" Margin="0,4,0,0">
+                                    <DockPanel>
+                                        <CheckBox x:Name="HideHoneypotsCheckBox" DockPanel.Dock="Right" Style="{StaticResource HsSwitch}" VerticalAlignment="Center" />
+                                        <TextBlock Text="Yem dosyaları gizli (Hidden) olarak yerleştir" FontSize="12.5" Foreground="{StaticResource DarkOnSurface}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                    </DockPanel>
+                                </Border>
+
+                                <Button Style="{StaticResource HsPrimaryButton}" Margin="0,0,0,8" Click="OnDeployHoneypotsClick">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconSync}" Fill="{StaticResource DarkOnPrimaryContainer}" Width="15" Height="15" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Yemleri Dağıt / Yenile" />
+                                    </StackPanel>
+                                </Button>
+
+                                <Button Style="{StaticResource HsTertiaryButton}" Click="OnRepairHoneypotsClick">
+                                    <TextBlock Text="Bütünlük Kontrolü &amp; Onar" FontSize="12.5" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource HsCard}" Padding="16">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                    <Path Data="{StaticResource IconAdd}" Fill="{StaticResource HoneyAccent}" Width="15" Height="15" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Özel Yem Dosyası Oluştur" FontSize="15" FontWeight="SemiBold" />
+                                </StackPanel>
+
+                                <TextBlock Text="Hedef Klasör" FontSize="11.5" Foreground="{StaticResource DarkOnSurfaceVariant}" Margin="0,0,0,5" />
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="CustomHoneypotDirComboBox"
+                                              Grid.Column="0"
+                                              Style="{StaticResource HsComboBox}"
+                                              IsEditable="False" />
+                                    <Button Grid.Column="2"
+                                            Style="{StaticResource HsButton}"
+                                            Padding="10,6"
+                                            Click="OnBrowseCustomHoneypotDirClick">
+                                        <TextBlock Text="Gözat..." FontSize="12" />
+                                    </Button>
+                                </Grid>
+
+                                <TextBlock Text="Dosya Adı" FontSize="11.5" Foreground="{StaticResource DarkOnSurfaceVariant}" Margin="0,0,0,5" />
+                                <Grid Margin="0,0,0,10">
+                                    <TextBox x:Name="CustomHoneypotFileNameBox"
+                                             Style="{StaticResource HsTextBox}"
+                                             FontFamily="{StaticResource MonoFont}" />
+                                    <TextBlock Text="ör. gizli_anahtarlar.txt"
+                                               Foreground="{StaticResource DarkOutline}"
+                                               FontFamily="{StaticResource MonoFont}"
+                                               FontSize="12"
+                                               Margin="11,0,0,0"
+                                               VerticalAlignment="Center"
+                                               IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Text, ElementName=CustomHoneypotFileNameBox}" Value="">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+
+                                <TextBlock Text="Özel İçerik (İsteğe Bağlı)" FontSize="11.5" Foreground="{StaticResource DarkOnSurfaceVariant}" Margin="0,0,0,5" />
+                                <Grid Margin="0,0,0,10">
+                                    <TextBox x:Name="CustomHoneypotContentBox"
+                                             Style="{StaticResource HsTextBox}"
+                                             Height="64"
+                                             AcceptsReturn="True"
+                                             TextWrapping="Wrap"
+                                             VerticalScrollBarVisibility="Hidden"
+                                             VerticalContentAlignment="Top" />
+                                    <TextBlock Text="Boş bırakılırsa otomatik sahte sır içeriği üretilir..."
+                                               Foreground="{StaticResource DarkOutline}"
+                                               FontSize="11.5"
+                                               Margin="11,8,10,0"
+                                               VerticalAlignment="Top"
+                                               TextWrapping="Wrap"
+                                               IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Text, ElementName=CustomHoneypotContentBox}" Value="">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+
+                                <DockPanel Margin="0,0,0,12">
+                                    <CheckBox x:Name="CustomHoneypotHiddenCheckBox" DockPanel.Dock="Right" Style="{StaticResource HsSwitch}" VerticalAlignment="Center" />
+                                    <TextBlock Text="Gizli (Hidden) olarak oluştur" FontSize="12.5" Foreground="{StaticResource DarkOnSurface}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                </DockPanel>
+
+                                <Button Style="{StaticResource HsPrimaryButton}" Click="OnCreateCustomHoneypotClick">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconAdd}" Fill="{StaticResource DarkOnPrimaryContainer}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Özel Yem Ekle" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border Grid.Column="2" Style="{StaticResource HsCard}" ClipToBounds="True">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="0,0,0,1" Padding="16,14">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Style="{StaticResource HsDangerButton}" Padding="12,7" Click="OnDeleteSelectedHoneypotClick">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconDelete}" Fill="{StaticResource OnErrorContainer}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Seçili Yemi Sil" />
+                                    </StackPanel>
+                                </Button>
+
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="{StaticResource IconDoc}" Fill="{StaticResource InfoAccent}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Dağıtılmış Aktif Yem Dosyaları" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    <Border Background="{StaticResource DarkSurfaceHigh}" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="1" CornerRadius="4" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="HoneypotBadgeCount" Text="0" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource DarkOnSurfaceVariant}" />
+                                    </Border>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <DataGrid x:Name="HoneypotsGrid" Grid.Row="1">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="ŞABLON" Width="195">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{StaticResource DarkSurfaceContainer}"
+                                                    BorderBrush="{StaticResource DarkOutlineVariant}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="6"
+                                                    Padding="8,3"
+                                                    HorizontalAlignment="Left">
+                                                <TextBlock Text="{Binding TemplateId, Converter={StaticResource TemplateFileName}}"
+                                                           FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="12"
+                                                           Foreground="{StaticResource DarkPrimary}" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTextColumn Header="DOSYA YOLU" Binding="{Binding FilePath}" Width="*">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+                                            <Setter Property="FontSize" Value="12" />
+                                            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                            <Setter Property="ToolTip" Value="{Binding FilePath}" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTemplateColumn Header="GİZLİ" Width="105">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border BorderThickness="1"
+                                                    CornerRadius="4"
+                                                    Padding="8,2"
+                                                    HorizontalAlignment="Left">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="{StaticResource DarkSurfaceHigh}" />
+                                                        <Setter Property="BorderBrush" Value="{StaticResource DarkOutlineStrong}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsHidden}" Value="True">
+                                                                <Setter Property="Background" Value="{StaticResource SuccessContainer}" />
+                                                                <Setter Property="BorderBrush" Value="{StaticResource SuccessBorder}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Path Width="11" Height="11" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center">
+                                                        <Path.Style>
+                                                            <Style TargetType="Path">
+                                                                <Setter Property="Data" Value="{StaticResource IconEyeOn}" />
+                                                                <Setter Property="Fill" Value="{StaticResource DarkOnSurfaceVariant}" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsHidden}" Value="True">
+                                                                        <Setter Property="Data" Value="{StaticResource IconEyeOff}" />
+                                                                        <Setter Property="Fill" Value="{StaticResource OnSuccessContainer}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Path.Style>
+                                                    </Path>
+                                                    <TextBlock FontFamily="{StaticResource MonoFont}" FontSize="11.5">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Text" Value="Görünür" />
+                                                                <Setter Property="Foreground" Value="{StaticResource DarkOnSurfaceVariant}" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsHidden}" Value="True">
+                                                                        <Setter Property="Text" Value="Gizli" />
+                                                                        <Setter Property="Foreground" Value="{StaticResource OnSuccessContainer}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn Header="SHA-256 (KISA)" Width="165">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Sha256, Converter={StaticResource ShortHash}}"
+                                                           FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="12"
+                                                           Foreground="{StaticResource DarkOnSurfaceVariant}"
+                                                           VerticalAlignment="Center"
+                                                           Margin="0,0,6,0" />
+                                                <Button Style="{StaticResource HsIconButton}"
+                                                        Tag="{Binding Sha256}"
+                                                        ToolTip="Tam SHA-256 kopyala"
+                                                        Click="OnCopyHoneypotShaClick">
+                                                    <Path Data="{StaticResource IconCopy}" Fill="{StaticResource DarkOutline}" Width="13" Height="13" Stretch="Uniform" />
+                                                </Button>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Border x:Name="ViewQuarantine" Style="{StaticResource HsCard}" ClipToBounds="True" Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="0,0,0,1" Padding="16,14">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Style="{StaticResource HsPrimaryButton}" Padding="12,7" Margin="0,0,8,0" Click="OnRestoreAndAllowClick">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconRestore}" Fill="{StaticResource DarkOnPrimaryContainer}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Geri Yükle (+Güvenilir Ekle)" FontSize="12.5" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource HsButton}" Padding="12,7" Margin="0,0,8,0" Click="OnRestoreOnlyClick">
+                                    <TextBlock Text="Sadece Geri Yükle" FontSize="12.5" />
+                                </Button>
+                                <Button Style="{StaticResource HsDangerButton}" Padding="12,7" Margin="0,0,8,0" Click="OnDeleteQuarantineClick">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconDelete}" Fill="{StaticResource OnErrorContainer}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Kalıcı Sil" FontSize="12.5" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource HsTertiaryButton}" Padding="10,7" Click="OnOpenQuarantineFolderClick">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconFolder}" Fill="{StaticResource DarkOnSurfaceVariant}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Kasayı Aç" FontSize="12.5" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="{StaticResource IconLock}" Fill="{StaticResource SuccessAccent}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,9,0" VerticalAlignment="Center" />
+                                <TextBlock Text="AES-256-GCM Şifreli Karantina Öğeleri" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <Border Background="{StaticResource SuccessContainer}" BorderBrush="{StaticResource SuccessBorder}" BorderThickness="1" CornerRadius="4" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="AES-256-GCM" FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{StaticResource OnSuccessContainer}" />
+                                </Border>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <Grid Grid.Row="1" Background="{StaticResource DarkSurfaceLowest}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <DataGrid x:Name="QuarantineGrid" SelectionChanged="OnQuarantineSelectionChanged">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="TARİH (UTC)" Binding="{Binding QuarantinedUtc, StringFormat=yyyy-MM-dd HH:mm}" Width="140">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+                                                <Setter Property="FontSize" Value="12" />
+                                                <Setter Property="Foreground" Value="{StaticResource DarkOnSurfaceVariant}" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="SÜREÇ" Binding="{Binding ProcessName}" Width="160">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontWeight" Value="SemiBold" />
+                                                <Setter Property="Foreground" Value="{StaticResource ErrorAccent}" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="ORİJİNAL DOSYA YOLU" Binding="{Binding OriginalPath}" Width="*">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+                                                <Setter Property="FontSize" Value="12" />
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                                <Setter Property="ToolTip" Value="{Binding OriginalPath}" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="DOKUNDUĞU YEM" Binding="{Binding HoneypotPathTouched}" Width="240">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+                                                <Setter Property="FontSize" Value="12" />
+                                                <Setter Property="Foreground" Value="{StaticResource WarningAccent}" />
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="SHA-256" Binding="{Binding Sha256, Converter={StaticResource ShortHash}}" Width="135">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+                                                <Setter Property="FontSize" Value="12" />
+                                                <Setter Property="Foreground" Value="{StaticResource DarkOnSurfaceVariant}" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <StackPanel HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Visibility="{Binding Items.Count, ElementName=QuarantineGrid, Converter={StaticResource EmptyToVisible}}">
+                                <Border Width="64" Height="64" CornerRadius="6" Background="{StaticResource DarkSurfaceContainer}" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="1" Margin="0,0,0,16" HorizontalAlignment="Center">
+                                    <Path Data="{StaticResource IconShieldCheck}" Fill="{StaticResource SuccessAccent}" Width="30" Height="30" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="Karantina Kasası Temiz" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                                <TextBlock Text="Şu anda izole edilmiş veya şifrelenmiş bir tehdit bulunmuyor." FontSize="13" Foreground="{StaticResource DarkOnSurfaceVariant}" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border x:Name="QuarantineDetailPanel"
+                                Grid.Row="1"
+                                Background="{StaticResource DarkSurfaceLow}"
+                                BorderBrush="{StaticResource DarkOutlineVariant}"
+                                BorderThickness="0,1,0,0"
+                                Padding="16"
+                                Visibility="Collapsed">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.15*" />
+                                    <ColumnDefinition Width="20" />
+                                    <ColumnDefinition Width="1*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <DockPanel Margin="0,0,0,10">
+                                        <TextBlock x:Name="DetailTimestampText" DockPanel.Dock="Right" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource DarkOutline}" VerticalAlignment="Center" />
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock x:Name="DetailFileNameText" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource DarkOnSurface}" />
+                                            <Border Background="{StaticResource ErrorContainer}" BorderBrush="{StaticResource ErrorBorder}" BorderThickness="1" CornerRadius="4" Padding="8,2" Margin="10,0,0,0">
+                                                <TextBlock x:Name="DetailProcessPidText" FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{StaticResource OnErrorContainer}" />
+                                            </Border>
+                                        </StackPanel>
+                                    </DockPanel>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="135" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Orijinal Yol:" Foreground="{StaticResource DarkOutline}" FontSize="12" Margin="0,3" />
+                                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="DetailOriginalPathText" FontFamily="{StaticResource MonoFont}" FontSize="11.5" TextWrapping="Wrap" Margin="0,3" />
+
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Dokunulan Yem:" Foreground="{StaticResource DarkOutline}" FontSize="12" Margin="0,3" />
+                                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DetailHoneypotPathText" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource WarningAccent}" TextWrapping="Wrap" Margin="0,3" />
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Dosya Boyutu:" Foreground="{StaticResource DarkOutline}" FontSize="12" Margin="0,3" />
+                                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DetailFileSizeText" FontFamily="{StaticResource MonoFont}" FontSize="12" Margin="0,3" />
+
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Dijital İmza:" Foreground="{StaticResource DarkOutline}" FontSize="12" Margin="0,3" />
+                                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="DetailSignatureText" FontSize="12" TextWrapping="Wrap" Margin="0,3" />
+
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Tespit Nedeni:" Foreground="{StaticResource DarkOutline}" FontSize="12" Margin="0,3" />
+                                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="DetailReasonText" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource DarkOnSurfaceVariant}" Margin="0,3" />
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <DockPanel Margin="0,0,0,6">
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource HsIconButton}" ToolTip="Tam SHA-256 Kopyala" Click="OnCopyQuarantineShaClick">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Path Data="{StaticResource IconCopy}" Fill="{StaticResource DarkPrimary}" Width="12" Height="12" Stretch="Uniform" Margin="0,0,5,0" />
+                                                <TextBlock Text="SHA-256 Kopyala" FontSize="11.5" Foreground="{StaticResource DarkPrimary}" />
+                                            </StackPanel>
+                                        </Button>
+                                        <TextBlock Text="SHA-256 &amp; Kasa Dosyası" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource DarkOnSurfaceVariant}" VerticalAlignment="Center" />
+                                    </DockPanel>
+
+                                    <Border Background="{StaticResource DarkSurfaceLowest}" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <TextBlock x:Name="DetailSha256Text" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource InfoAccent}" TextWrapping="Wrap" />
+                                            <TextBlock x:Name="DetailEncryptedNameText" FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{StaticResource DarkOutline}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock Text="Temizlenen Kalıcılık (Persistence) Kalıntıları" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource DarkOnSurfaceVariant}" Margin="0,0,0,5" />
+                                    <Border Background="{StaticResource DarkSurfaceLowest}" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="1" CornerRadius="8" Padding="10,7" MaxHeight="88">
+                                        <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                                            <TextBlock x:Name="DetailCleanedArtifactsText" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource SuccessAccent}" TextWrapping="Wrap" />
+                                        </ScrollViewer>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Grid x:Name="ViewSettings" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="5*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="7*" />
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Hidden">
+                    <StackPanel>
+
+                        <Border Style="{StaticResource HsCard}" Padding="16" Margin="0,0,0,16">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                    <Path Data="{StaticResource IconGavel}" Fill="{StaticResource DarkPrimary}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Tehdit Müdahale Politikası" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+
+                                <RadioButton x:Name="ModeAskFirstRadio" Style="{StaticResource PolicyRadioCard}" GroupName="ProtMode" Checked="OnProtectionModeChanged">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,4">
+                                            <Border DockPanel.Dock="Right" Background="#332563EB" CornerRadius="4" Padding="8,2">
+                                                <TextBlock Text="Önerilen" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource DarkPrimary}" />
+                                            </Border>
+                                            <TextBlock Text="Önce Süreci Dondur ve Sor" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        </DockPanel>
+                                        <TextBlock Text="Bilinmeyen süreç eriştiğinde dondurulur, karar penceresi açılır." FontSize="12" Foreground="{StaticResource DarkOnSurfaceVariant}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </RadioButton>
+
+                                <RadioButton x:Name="ModeAutoQuarantineRadio" Style="{StaticResource PolicyRadioCard}" GroupName="ProtMode" Checked="OnProtectionModeChanged">
+                                    <StackPanel>
+                                        <TextBlock Text="İmzasızları Otomatik Karantinaya Al" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                        <TextBlock Text="İmzasız veya bozuk imzalı uygulamalar onay beklemeden karantinaya alınır." FontSize="12" Foreground="{StaticResource DarkOnSurfaceVariant}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </RadioButton>
+
+                                <RadioButton x:Name="ModeMonitorOnlyRadio" Style="{StaticResource PolicyRadioCard}" GroupName="ProtMode" Margin="0" Checked="OnProtectionModeChanged">
+                                    <StackPanel>
+                                        <TextBlock Text="Yalnızca İzle ve Bildir" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                        <TextBlock Text="Süreci dondurmaz veya silmez; sadece alarm kaydı ve bildirim üretir." FontSize="12" Foreground="{StaticResource DarkOnSurfaceVariant}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </RadioButton>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource HsCard}" Padding="16" Margin="0,0,0,16">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                    <Path Data="{StaticResource IconFilter}" Fill="{StaticResource InfoAccent}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Windows Sistem &amp; İstemci Filtresi" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+
+                                <Border Background="{StaticResource DarkSurfaceLowest}" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="1" CornerRadius="8" Padding="14">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,8">
+                                            <CheckBox x:Name="IgnoreWindowsClientsCheckBox"
+                                                      DockPanel.Dock="Right"
+                                                      Style="{StaticResource HsSwitch}"
+                                                      VerticalAlignment="Center"
+                                                      Checked="OnIgnoreWindowsClientsChanged"
+                                                      Unchecked="OnIgnoreWindowsClientsChanged" />
+                                            <TextBlock Text="Microsoft imzalı Windows istemcilerini sessizce yoksay"
+                                                       FontSize="13.5"
+                                                       FontWeight="SemiBold"
+                                                       TextWrapping="Wrap"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,12,0" />
+                                        </DockPanel>
+                                        <TextBlock Text="Windows Search, Microsoft Defender, OneDrive ve Explorer gibi doğrulanmış sistem bileşenlerinin rutin indeksleme erişimleri yanlış alarm üretmez. PowerShell ve CMD betikleri her zaman tam izleme altında kalır."
+                                                   FontSize="12"
+                                                   Foreground="{StaticResource DarkOnSurfaceVariant}"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource HsCard}" Padding="16" Margin="0,0,0,16">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,14">
+                                    <Border x:Name="WindowsBootStatusBadge"
+                                            DockPanel.Dock="Right"
+                                            Background="{StaticResource DarkSurfaceHigh}"
+                                            BorderBrush="{StaticResource DarkOutlineStrong}"
+                                            BorderThickness="1"
+                                            CornerRadius="4"
+                                            Padding="8,2"
+                                            VerticalAlignment="Center">
+                                        <TextBlock x:Name="WindowsBootStatusText" Text="Kayıtlı Değil" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource DarkOnSurfaceVariant}" />
+                                    </Border>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="{StaticResource IconPlay}" Fill="{StaticResource SuccessAccent}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Başlangıç &amp; Koruma Otomasyonu" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <Border Background="{StaticResource DarkSurfaceLowest}" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,10">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <CheckBox x:Name="AutoStartMonitoringCheckBox"
+                                                      DockPanel.Dock="Right"
+                                                      Style="{StaticResource HsSwitch}"
+                                                      VerticalAlignment="Center"
+                                                      Checked="OnAutoStartMonitoringChanged"
+                                                      Unchecked="OnAutoStartMonitoringChanged" />
+                                            <TextBlock Text="Uygulama açıldığında ETW korumasını otomatik başlat"
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       TextWrapping="Wrap"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,12,0" />
+                                        </DockPanel>
+                                        <TextBlock Text="HoneyShield başlatıldığında (yönetici yetkisi varsa) çekirdek ETW izlemesi beklemeden aktif olur."
+                                                   FontSize="11.5"
+                                                   Foreground="{StaticResource DarkOnSurfaceVariant}"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="{StaticResource DarkSurfaceLowest}" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="1" CornerRadius="8" Padding="14">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <CheckBox x:Name="WindowsBootStartCheckBox"
+                                                      DockPanel.Dock="Right"
+                                                      Style="{StaticResource HsSwitch}"
+                                                      VerticalAlignment="Center"
+                                                      Checked="OnWindowsBootStartChanged"
+                                                      Unchecked="OnWindowsBootStartChanged" />
+                                            <TextBlock Text="Windows açılışında Yönetici olarak otomatik başlat"
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       TextWrapping="Wrap"
+                                                       VerticalAlignment="Center"
+                                                       Margin="0,0,12,0" />
+                                        </DockPanel>
+                                        <TextBlock Text="Task Scheduler (HighestAvailable, --minimized) ile UAC istemeden sistem tepsisinde arka planda başlatır."
+                                                   FontSize="11.5"
+                                                   Foreground="{StaticResource DarkOnSurfaceVariant}"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource HsCard}" Padding="16">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                    <Path Data="{StaticResource IconShieldLock}" Fill="{StaticResource HoneyAccent}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Öz-Savunma &amp; Çekirdek Sensör" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+
+                                <Border Background="{StaticResource DarkSurfaceLowest}" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,10">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <Border x:Name="SelfDefenseStatusBadge"
+                                                    DockPanel.Dock="Right"
+                                                    Background="{StaticResource SuccessContainer}"
+                                                    BorderBrush="{StaticResource SuccessBorder}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="4"
+                                                    Padding="8,2"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock x:Name="SelfDefenseStatusText" Text="ACL Korumalı" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource OnSuccessContainer}" />
+                                            </Border>
+                                            <TextBlock Text="Veri Klasörü Öz-Savunması" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        </DockPanel>
+                                        <TextBlock x:Name="SelfDefensePathText" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource InfoAccent}" TextWrapping="Wrap" Margin="0,0,0,4" />
+                                        <TextBlock x:Name="SelfDefenseSummaryText" FontSize="11.5" Foreground="{StaticResource DarkOnSurfaceVariant}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="{StaticResource DarkSurfaceLowest}" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="1" CornerRadius="8" Padding="14">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <Border x:Name="SensorStatusBadge"
+                                                    DockPanel.Dock="Right"
+                                                    Background="{StaticResource InfoContainer}"
+                                                    BorderBrush="{StaticResource InfoBorder}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="4"
+                                                    Padding="8,2"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock x:Name="SensorStatusText" Text="ETW Modu" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource OnInfoContainer}" />
+                                            </Border>
+                                            <TextBlock Text="Dosya Sistemi Sensörü" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        </DockPanel>
+                                        <TextBlock x:Name="SensorModeText" FontSize="12.5" FontWeight="Medium" Foreground="{StaticResource DarkOnSurface}" Margin="0,0,0,4" />
+                                        <TextBlock x:Name="SensorDetailsText" FontSize="11.5" Foreground="{StaticResource DarkOnSurfaceVariant}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border Grid.Column="2" Style="{StaticResource HsCard}" ClipToBounds="True">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="0,0,0,1" Padding="16,14">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Style="{StaticResource HsPrimaryButton}" Padding="10,7" Margin="0,0,6,0" Click="OnAddAllowlistExeClick">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Data="{StaticResource IconAdd}" Fill="{StaticResource DarkOnPrimaryContainer}" Width="12" Height="12" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="Uygulama (.exe) Ekle" FontSize="12" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource HsButton}" Padding="10,7" Margin="0,0,6,0" Click="OnAddAllowlistFolderClick">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Data="{StaticResource IconFolderAdd}" Fill="{StaticResource DarkOnSurface}" Width="12" Height="12" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="Klasör Ekle" FontSize="12" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource HsButton}" Padding="10,7" Margin="0,0,6,0" Click="OnToggleAllowlistShaPanelClick">
+                                        <TextBlock Text="SHA-256 Ekle" FontSize="12" />
+                                    </Button>
+                                    <Button Style="{StaticResource HsDangerButton}" Padding="10,7" Click="OnRemoveAllowlistClick">
+                                        <TextBlock Text="Kuralı Kaldır" FontSize="12" />
+                                    </Button>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="{StaticResource IconVerifiedUser}" Fill="{StaticResource SuccessAccent}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,9,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="Kullanıcı Güvenilir Listesi (Allowlist)" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <Border x:Name="AllowlistShaInputPanel"
+                                Grid.Row="1"
+                                Background="{StaticResource DarkSurfaceContainer}"
+                                BorderBrush="{StaticResource DarkOutlineVariant}"
+                                BorderThickness="0,0,0,1"
+                                Padding="16,10"
+                                Visibility="Collapsed">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="6" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Grid Grid.Column="0">
+                                    <TextBox x:Name="AllowlistShaInput"
+                                             Style="{StaticResource HsTextBox}"
+                                             FontFamily="{StaticResource MonoFont}" />
+                                    <TextBlock Text="64 karakterli SHA-256 hash değeri..."
+                                               Foreground="{StaticResource DarkOutline}"
+                                               FontFamily="{StaticResource MonoFont}"
+                                               FontSize="11.5"
+                                               Margin="11,0,0,0"
+                                               VerticalAlignment="Center"
+                                               IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Text, ElementName=AllowlistShaInput}" Value="">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+
+                                <Grid Grid.Column="2">
+                                    <TextBox x:Name="AllowlistNoteInput"
+                                             Style="{StaticResource HsTextBox}" />
+                                    <TextBlock Text="Not (isteğe bağlı)..."
+                                               Foreground="{StaticResource DarkOutline}"
+                                               FontSize="12"
+                                               Margin="11,0,0,0"
+                                               VerticalAlignment="Center"
+                                               IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Text, ElementName=AllowlistNoteInput}" Value="">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+
+                                <Button Grid.Column="4" Style="{StaticResource HsPrimaryButton}" Padding="12,7" Click="OnSaveAllowlistShaClick">
+                                    <TextBlock Text="Kaydet" FontSize="12" />
+                                </Button>
+                                <Button Grid.Column="6" Style="{StaticResource HsTertiaryButton}" Padding="10,7" Click="OnCancelAllowlistShaClick">
+                                    <TextBlock Text="İptal" FontSize="12" />
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <Grid Grid.Row="2" Background="{StaticResource DarkSurfaceLowest}">
+                            <DataGrid x:Name="AllowlistGrid">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="TÜR" Binding="{Binding Kind, Converter={StaticResource AllowlistKindDisplay}}" Width="120" />
+                                    <DataGridTextColumn Header="DEĞER (YOL / SHA-256)" Binding="{Binding Value}" Width="*">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+                                                <Setter Property="FontSize" Value="12" />
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                                <Setter Property="ToolTip" Value="{Binding Value}" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="NOT" Binding="{Binding Note}" Width="190" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <StackPanel HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Visibility="{Binding Items.Count, ElementName=AllowlistGrid, Converter={StaticResource EmptyToVisible}}">
+                                <Border Width="48" Height="48" CornerRadius="6" Background="{StaticResource DarkSurfaceContainer}" BorderBrush="{StaticResource DarkOutlineVariant}" BorderThickness="1" Margin="0,0,0,10" HorizontalAlignment="Center">
+                                    <Path Data="{StaticResource IconVerifiedUser}" Fill="{StaticResource DarkOutline}" Width="22" Height="22" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="Henüz özel bir güvenilir kural eklenmedi." FontSize="13" Foreground="{StaticResource DarkOnSurfaceVariant}" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

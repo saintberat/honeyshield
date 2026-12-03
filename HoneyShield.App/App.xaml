@@ -1,0 +1,364 @@
+<Application x:Class="HoneyShield.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:HoneyShield.App.Converters"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+
+        <SolidColorBrush x:Key="DarkSurface" Color="#11131B" />
+        <SolidColorBrush x:Key="DarkSurfaceLowest" Color="#0C0E16" />
+        <SolidColorBrush x:Key="DarkSurfaceLow" Color="#191B23" />
+        <SolidColorBrush x:Key="DarkSurfaceContainer" Color="#1D1F27" />
+        <SolidColorBrush x:Key="DarkSurfaceHigh" Color="#282A32" />
+        <SolidColorBrush x:Key="DarkSurfaceHighest" Color="#32343D" />
+        <SolidColorBrush x:Key="DarkOnSurface" Color="#E1E2ED" />
+        <SolidColorBrush x:Key="DarkOnSurfaceVariant" Color="#C3C6D7" />
+        <SolidColorBrush x:Key="DarkOutline" Color="#8D90A0" />
+        <SolidColorBrush x:Key="DarkOutlineVariant" Color="#2B2E3B" />
+        <SolidColorBrush x:Key="DarkOutlineStrong" Color="#434655" />
+
+        <SolidColorBrush x:Key="DarkPrimary" Color="#B4C5FF" />
+        <SolidColorBrush x:Key="DarkPrimaryContainer" Color="#2563EB" />
+        <SolidColorBrush x:Key="DarkOnPrimaryContainer" Color="#EEEFFF" />
+
+        <SolidColorBrush x:Key="HoneyAccent" Color="#F59E0B" />
+        <SolidColorBrush x:Key="HoneyFill" Color="#292118" />
+        <SolidColorBrush x:Key="HoneyBorder" Color="#6B4C19" />
+
+        <SolidColorBrush x:Key="SuccessAccent" Color="#34D399" />
+        <SolidColorBrush x:Key="SuccessContainer" Color="#B3064E3B" />
+        <SolidColorBrush x:Key="OnSuccessContainer" Color="#A7F3D0" />
+        <SolidColorBrush x:Key="SuccessBorder" Color="#4D34D399" />
+
+        <SolidColorBrush x:Key="WarningAccent" Color="#FBBF24" />
+        <SolidColorBrush x:Key="WarningContainer" Color="#9978350F" />
+        <SolidColorBrush x:Key="OnWarningContainer" Color="#FDE68A" />
+        <SolidColorBrush x:Key="WarningBorder" Color="#66FBBF24" />
+
+        <SolidColorBrush x:Key="InfoAccent" Color="#38BDF8" />
+        <SolidColorBrush x:Key="InfoContainer" Color="#990C4A6E" />
+        <SolidColorBrush x:Key="OnInfoContainer" Color="#BAE6FD" />
+        <SolidColorBrush x:Key="InfoBorder" Color="#4D38BDF8" />
+
+        <SolidColorBrush x:Key="ErrorAccent" Color="#FFB4AB" />
+        <SolidColorBrush x:Key="ErrorContainer" Color="#B393000A" />
+        <SolidColorBrush x:Key="OnErrorContainer" Color="#FFDAD6" />
+        <SolidColorBrush x:Key="ErrorBorder" Color="#4DFFB4AB" />
+
+        <FontFamily x:Key="UiFont">Inter, Segoe UI</FontFamily>
+        <FontFamily x:Key="MonoFont">JetBrains Mono, Cascadia Mono, Consolas</FontFamily>
+
+        <conv:ZeroToVisibilityConverter x:Key="EmptyToVisible" Invert="False" />
+        <conv:ZeroToVisibilityConverter x:Key="NonEmptyToVisible" Invert="True" />
+        <conv:ShortHashConverter x:Key="ShortHash" />
+        <conv:TemplateIdToFileNameConverter x:Key="TemplateFileName" />
+        <conv:AllowlistKindDisplayConverter x:Key="AllowlistKindDisplay" />
+        <conv:LogLevelBrushConverter x:Key="LogBadgeBg" Mode="Bg" />
+        <conv:LogLevelBrushConverter x:Key="LogBadgeFg" Mode="Fg" />
+        <conv:LogLevelBrushConverter x:Key="LogBadgeBorder" Mode="Border" />
+        <conv:LogLevelBrushConverter x:Key="LogRowBg" Mode="RowBg" />
+
+        <Geometry x:Key="IconShieldLock">M12,1 L3,5 L3,11 C3,16.55 6.84,21.74 12,23 C17.16,21.74 21,16.55 21,11 L21,5 L12,1 Z M12,11.99 L19,11.99 C18.47,16.11 15.72,19.78 12,20.93 L12,12 L5,12 L5,6.3 L12,3.19 L12,11.99 Z</Geometry>
+        <Geometry x:Key="IconShieldCheck">M12,2 L4,5.5 L4,11.5 C4,16.75 7.4,21.6 12,23 C16.6,21.6 20,16.75 20,11.5 L20,5.5 L12,2 Z M10.5,16.5 L6.5,12.5 L7.9,11.1 L10.5,13.7 L16.1,8.1 L17.5,9.5 L10.5,16.5 Z</Geometry>
+        <Geometry x:Key="IconPause">M12,2 C6.48,2 2,6.48 2,12 C2,17.52 6.48,22 12,22 C17.52,22 22,17.52 22,12 C22,6.48 17.52,2 12,2 Z M11,16 L9,16 L9,8 L11,8 L11,16 Z M15,16 L13,16 L13,8 L15,8 L15,16 Z</Geometry>
+        <Geometry x:Key="IconPlay">M12,2 C6.48,2 2,6.48 2,12 C2,17.52 6.48,22 12,22 C17.52,22 22,17.52 22,12 C22,6.48 17.52,2 12,2 Z M10,16.5 L10,7.5 L16,12 L10,16.5 Z</Geometry>
+        <Geometry x:Key="IconBolt">M11,21 H10 L11,14 H7.5 C6.9,14 6.5,13.4 6.8,12.8 L12.9,3 H14 L13,10 H16.5 C17.1,10 17.5,10.6 17.2,11.2 L11,21 Z</Geometry>
+        <Geometry x:Key="IconLogout">M17,7 L15.59,8.41 L18.17,11 H8 V13 H18.17 L15.59,15.58 L17,17 L22,12 L17,7 Z M4,5 H12 V3 H4 C2.9,3 2,3.9 2,5 V19 C2,20.1 2.9,21 4,21 H12 V19 H4 V5 Z</Geometry>
+        <Geometry x:Key="IconPower">M13,3 H11 V13 H13 V3 Z M17.83,5.17 L16.41,6.59 C17.99,7.86 19,9.81 19,12 C19,15.87 15.87,19 12,19 C8.13,19 5,15.87 5,12 C5,9.81 6.01,7.86 7.58,6.58 L6.17,5.17 C4.23,6.82 3,9.26 3,12 C3,16.97 7.03,21 12,21 C16.97,21 21,16.97 21,12 C21,9.26 19.77,6.82 17.83,5.17 Z</Geometry>
+        <Geometry x:Key="IconMonitoring">M3,17 L9,11 L13,15 L21,7 L21,11 H23 V3 H15 V5 H19 L13,11 L9,7 L1.5,14.5 L3,17 Z M3,19 H21 V21 H3 V19 Z</Geometry>
+        <Geometry x:Key="IconDoc">M14,2 H6 C4.9,2 4,2.9 4,4 V20 C4,21.1 4.9,22 6,22 H18 C19.1,22 20,21.1 20,20 V8 L14,2 Z M16,18 H8 V16 H16 V18 Z M16,14 H8 V12 H16 V14 Z M13,9 V3.5 L18.5,9 H13 Z</Geometry>
+        <Geometry x:Key="IconLock">M18,8 H17 V6 C17,3.24 14.76,1 12,1 C9.24,1 7,3.24 7,6 V8 H6 C4.9,8 4,8.9 4,10 V20 C4,21.1 4.9,22 6,22 H18 C19.1,22 20,21.1 20,20 V10 C20,8.9 19.1,8 18,8 Z M12,17 C10.9,17 10,16.1 10,15 C10,13.9 10.9,13 12,13 C13.1,13 14,13.9 14,15 C14,16.1 13.1,17 12,17 Z M15.1,8 H8.9 V6 C8.9,4.29 10.29,2.9 12,2.9 C13.71,2.9 15.1,4.29 15.1,6 V8 Z</Geometry>
+        <Geometry x:Key="IconVerifiedUser">M12,1 L3,5 V11 C3,16.55 6.84,21.74 12,23 C17.16,21.74 21,16.55 21,11 V5 L12,1 Z M10,17 L6,13 L7.41,11.59 L10,14.17 L16.59,7.58 L18,9 L10,17 Z</Geometry>
+        <Geometry x:Key="IconBell">M12,22 C13.1,22 14,21.1 14,20 H10 C10,21.1 10.9,22 12,22 Z M18,16 V11 C18,7.93 16.36,5.36 13.5,4.68 V4 C13.5,3.17 12.83,2.5 12,2.5 C11.17,2.5 10.5,3.17 10.5,4 V4.68 C7.63,5.36 6,7.92 6,11 V16 L4,18 V19 H20 V18 L18,16 Z</Geometry>
+        <Geometry x:Key="IconTerminal">M20,4 H4 C2.89,4 2,4.9 2,6 V18 C2,19.1 2.89,20 4,20 H20 C21.1,20 22,19.1 22,18 V6 C22,4.9 21.1,4 20,4 Z M20,18 H4 V8 H20 V18 Z M7.5,17 L6.09,15.59 L8.67,13 L6.09,10.41 L7.5,9 L11.5,13 L7.5,17 Z M13,17 V15 H18 V17 H13 Z</Geometry>
+        <Geometry x:Key="IconSearch">M15.5,14 H14.71 L14.43,13.73 C15.41,12.59 16,11.11 16,9.5 C16,5.91 13.09,3 9.5,3 C5.91,3 3,5.91 3,9.5 C3,13.09 5.91,16 9.5,16 C11.11,16 12.59,15.41 13.73,14.43 L14,14.71 V15.5 L19,20.49 L20.49,19 L15.5,14 Z M9.5,14 C7.01,14 5,11.99 5,9.5 C5,7.01 7.01,5 9.5,5 C11.99,5 14,7.01 14,9.5 C14,11.99 11.99,14 9.5,14 Z</Geometry>
+        <Geometry x:Key="IconClear">M15,16 H19 V18 H15 V16 Z M15,8 H22 V10 H15 V8 Z M15,12 H21 V14 H15 V12 Z M3,18 C3,19.1 3.9,20 5,20 H11 C12.1,20 13,19.1 13,18 V8 H3 V18 Z M14,5 H11 L10,4 H6 L5,5 H2 V7 H14 V5 Z</Geometry>
+        <Geometry x:Key="IconFolder">M10,4 H4 C2.9,4 2,4.9 2,6 V18 C2,19.1 2.9,20 4,20 H20 C21.1,20 22,19.1 22,18 V8 C22,6.9 21.1,6 20,6 H12 L10,4 Z</Geometry>
+        <Geometry x:Key="IconFolderAdd">M20,6 H12 L10,4 H4 C2.89,4 2.01,4.89 2.01,6 L2,18 C2,19.11 2.89,20 4,20 H20 C21.11,20 22,19.11 22,18 V8 C22,6.89 21.11,6 20,6 Z M19,14 H16 V17 H14 V14 H11 V12 H14 V9 H16 V12 H19 V14 Z</Geometry>
+        <Geometry x:Key="IconSync">M12,4 V1 L8,5 L12,9 V6 C15.31,6 18,8.69 18,12 C18,13.01 17.75,13.97 17.3,14.8 L18.76,16.26 C19.54,15.03 20,13.57 20,12 C20,7.58 16.42,4 12,4 Z M12,18 C8.69,18 6,15.31 6,12 C6,10.99 6.25,10.03 6.7,9.2 L5.24,7.74 C4.46,8.97 4,10.43 4,12 C4,16.42 7.58,20 12,20 V23 L16,19 L12,15 V18 Z</Geometry>
+        <Geometry x:Key="IconDelete">M6,19 C6,20.1 6.9,21 8,21 H16 C17.1,21 18,20.1 18,19 V7 H6 V19 Z M19,4 H15.5 L14.5,3 H9.5 L8.5,4 H5 V6 H19 V4 Z</Geometry>
+        <Geometry x:Key="IconCopy">M16,1 H4 C2.9,1 2,1.9 2,3 V17 H4 V3 H16 V1 Z M19,5 H8 C6.9,5 6,5.9 6,7 V21 C6,22.1 6.9,23 8,23 H19 C20.1,23 21,22.1 21,21 V7 C21,5.9 20.1,5 19,5 Z M19,21 H8 V7 H19 V21 Z</Geometry>
+        <Geometry x:Key="IconEyeOff">M12,7 C14.76,7 17,9.24 17,12 C17,12.65 16.87,13.26 16.64,13.83 L19.56,16.75 C21.07,15.49 22.26,13.86 22.99,12 C21.26,7.61 16.99,4.5 11.99,4.5 C10.59,4.5 9.25,4.75 8.01,5.2 L10.17,7.36 C10.74,7.13 11.35,7 12,7 Z M2,4.27 L4.28,6.55 L4.74,7.01 C3.08,8.3 1.78,10.02 1,12 C2.73,16.39 7,19.5 12,19.5 C13.55,19.5 15.03,19.2 16.38,18.66 L16.8,19.08 L19.73,22 L21,20.73 L3.27,3 L2,4.27 Z</Geometry>
+        <Geometry x:Key="IconEyeOn">M12,4.5 C7,4.5 2.73,7.61 1,12 C2.73,16.39 7,19.5 12,19.5 C17,19.5 21.27,16.39 23,12 C21.27,7.61 17,4.5 12,4.5 Z M12,17 C9.24,17 7,14.76 7,12 C7,9.24 9.24,7 12,7 C14.76,7 17,9.24 17,12 C17,14.76 14.76,17 12,17 Z M12,9 C10.34,9 9,10.34 9,12 C9,13.66 10.34,15 12,15 C13.66,15 15,13.66 15,12 C15,10.34 13.66,9 12,9 Z</Geometry>
+        <Geometry x:Key="IconRestore">M14,2 H6 C4.9,2 4,2.9 4,4 V20 C4,21.1 4.9,22 6,22 H18 C19.1,22 20,21.1 20,20 V8 L14,2 Z M12,18 C9.79,18 8,16.21 8,14 H9.5 C9.5,15.38 10.62,16.5 12,16.5 C13.38,16.5 14.5,15.38 14.5,14 C14.5,12.62 13.38,11.5 12,11.5 C11.19,11.5 10.48,11.9 10.03,12.5 H11.5 V14 H7.5 V10 H9 V11.3 C9.74,10.51 10.81,10 12,10 C14.21,10 16,11.79 16,14 C16,16.21 14.21,18 12,18 Z M13,9 V3.5 L18.5,9 H13 Z</Geometry>
+        <Geometry x:Key="IconGavel">M1,21 H13 V23 H1 V21 Z M5.24,8.07 L8.07,5.24 L22.21,19.38 L19.38,22.21 L5.24,8.07 Z M12.32,1 L17.98,6.66 L15.15,9.49 L9.49,3.83 L12.32,1 Z M3.83,9.49 L9.49,15.15 L6.66,17.98 L1,12.32 L3.83,9.49 Z</Geometry>
+        <Geometry x:Key="IconFilter">M10,18 H14 V16 H10 V18 Z M3,6 V8 H21 V6 H3 Z M6,13 H18 V11 H6 V13 Z</Geometry>
+        <Geometry x:Key="IconAdd">M19,13 H13 V19 H11 V13 H5 V11 H11 V5 H13 V11 H19 V13 Z</Geometry>
+
+        <Style TargetType="Button" x:Key="HsButton">
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+            <Setter Property="Background" Value="{StaticResource DarkSurfaceHigh}" />
+            <Setter Property="BorderBrush" Value="{StaticResource DarkOutlineStrong}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.88" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.76" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.4" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button" x:Key="HsPrimaryButton" BasedOn="{StaticResource HsButton}">
+            <Setter Property="Background" Value="{StaticResource DarkPrimaryContainer}" />
+            <Setter Property="Foreground" Value="{StaticResource DarkOnPrimaryContainer}" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+
+        <Style TargetType="Button" x:Key="HsSuccessButton" BasedOn="{StaticResource HsButton}">
+            <Setter Property="Background" Value="{StaticResource SuccessContainer}" />
+            <Setter Property="Foreground" Value="{StaticResource OnSuccessContainer}" />
+            <Setter Property="BorderBrush" Value="{StaticResource SuccessBorder}" />
+        </Style>
+
+        <Style TargetType="Button" x:Key="HsWarningButton" BasedOn="{StaticResource HsButton}">
+            <Setter Property="Background" Value="{StaticResource WarningContainer}" />
+            <Setter Property="Foreground" Value="{StaticResource OnWarningContainer}" />
+            <Setter Property="BorderBrush" Value="{StaticResource WarningBorder}" />
+        </Style>
+
+        <Style TargetType="Button" x:Key="HsDangerButton" BasedOn="{StaticResource HsButton}">
+            <Setter Property="Background" Value="{StaticResource ErrorContainer}" />
+            <Setter Property="Foreground" Value="{StaticResource OnErrorContainer}" />
+            <Setter Property="BorderBrush" Value="{StaticResource ErrorBorder}" />
+        </Style>
+
+        <Style TargetType="Button" x:Key="HsTertiaryButton" BasedOn="{StaticResource HsButton}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource DarkOnSurfaceVariant}" />
+            <Setter Property="BorderBrush" Value="{StaticResource DarkOutlineVariant}" />
+        </Style>
+
+        <Style TargetType="Button" x:Key="HsIconButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource DarkOutline}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource DarkSurfaceHigh}" />
+                                <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="CheckBox" x:Key="HsSwitch">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="Track"
+                                Width="44"
+                                Height="24"
+                                CornerRadius="12"
+                                Background="{StaticResource DarkSurfaceHigh}"
+                                BorderBrush="{StaticResource DarkOutlineStrong}"
+                                BorderThickness="1"
+                                Padding="2">
+                            <Ellipse x:Name="Thumb"
+                                     Width="18"
+                                     Height="18"
+                                     HorizontalAlignment="Left"
+                                     Fill="{StaticResource DarkOnSurfaceVariant}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Track" Property="Background" Value="{StaticResource DarkPrimaryContainer}" />
+                                <Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource DarkPrimaryContainer}" />
+                                <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right" />
+                                <Setter TargetName="Thumb" Property="Fill" Value="{StaticResource DarkOnPrimaryContainer}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="0" />
+            <Setter Property="Height" Value="0" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Visibility" Value="Collapsed" />
+        </Style>
+
+        <Style TargetType="Border" x:Key="HsCard">
+            <Setter Property="Background" Value="{StaticResource DarkSurfaceLow}" />
+            <Setter Property="BorderBrush" Value="{StaticResource DarkOutlineVariant}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+
+        <Style TargetType="ComboBoxItem" x:Key="HsComboBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+            <Setter Property="Background" Value="{StaticResource DarkSurfaceContainer}" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource DarkSurfaceHigh}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource DarkPrimaryContainer}" />
+                                <Setter Property="Foreground" Value="{StaticResource DarkOnPrimaryContainer}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ComboBox" x:Key="HsComboBox">
+            <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+            <Setter Property="Background" Value="{StaticResource DarkSurfaceLowest}" />
+            <Setter Property="BorderBrush" Value="{StaticResource DarkOutlineStrong}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="SnapsToDevicePixels" Value="True" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource HsComboBoxItem}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="ToggleButton"
+                                          Focusable="False"
+                                          ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Bd"
+                                                Background="{StaticResource DarkSurfaceLowest}"
+                                                BorderBrush="{StaticResource DarkOutlineStrong}"
+                                                BorderThickness="1"
+                                                CornerRadius="8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="26" />
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="1"
+                                                      Data="M7,10 L12,15 L17,10 Z"
+                                                      Fill="{StaticResource DarkOutline}"
+                                                      Width="10"
+                                                      Height="6"
+                                                      Stretch="Uniform"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource DarkPrimary}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter x:Name="ContentSite"
+                                              Margin="10,6,28,6"
+                                              HorizontalAlignment="Left"
+                                              VerticalAlignment="Center"
+                                              IsHitTestVisible="False"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" />
+                            <Popup x:Name="Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Slide">
+                                <Border MinWidth="{TemplateBinding ActualWidth}"
+                                        MaxHeight="220"
+                                        Margin="0,3,0,0"
+                                        Background="{StaticResource DarkSurfaceContainer}"
+                                        BorderBrush="{StaticResource DarkOutlineStrong}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        SnapsToDevicePixels="True">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox" x:Key="HsTextBox">
+            <Setter Property="Background" Value="{StaticResource DarkSurfaceLowest}" />
+            <Setter Property="Foreground" Value="{StaticResource DarkOnSurface}" />
+            <Setter Property="BorderBrush" Value="{StaticResource DarkOutlineStrong}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CaretBrush" Value="{StaticResource DarkPrimary}" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource DarkPrimary}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>

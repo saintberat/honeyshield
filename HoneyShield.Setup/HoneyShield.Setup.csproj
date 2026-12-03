@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>..\HoneyShield.App\Assets\honeyshield.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>HoneyShieldSetup</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="..\HoneyShield.App\Assets\honeyshield.png" Link="Assets\honeyshield.png" />
+    <EmbeddedResource Include="..\dist\payload.zip" LogicalName="HoneyShield.Setup.payload.zip" Condition="Exists('..\dist\payload.zip')" />
+  </ItemGroup>
+</Project>
